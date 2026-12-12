@@ -234,7 +234,7 @@
       <h2>About Me</h2>
       <p style="margin: 0; color: var(--text-muted);">
         I am pursuing a Bachelor of Science in Computer Science at Western Governors University.
-        I enjoy turning ideas into working software using C++, Python, SQL, and modern web and cloud tools,
+        I enjoy turning ideas into working software using Java, Spring Boot, C++, Python, SQL, and modern web and cloud tools,
         and I am building a strong foundation for roles across software engineering, backend systems, and technology.
       </p>
     </section>
@@ -259,8 +259,28 @@
             A* pathfinding to route drones around no-fly zones and NumPy to predict remaining battery life.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://onrender.com" target="_blank" rel="noopener">Launch Live Demo</a>
-            <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">View Source Code</a>
+            <a class="btn btn-primary" href="https://autonomous-fleet-planner.onrender.com" target="_blank" rel="noopener">Launch Live Demo</a>
+            <a class="btn btn-outline" href="https://github.com/belkin-balcarcel/autonomous-fleet-planner" target="_blank" rel="noopener">View Source Code</a>
+          </div>
+        </div>
+
+        <div class="project-box">
+          <div class="project-title">Sonora Apparel Studio &mdash; Inventory Management App</div>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Spring Data JPA</span>
+            <span class="tag">Thymeleaf</span>
+            <span class="tag">H2 Database</span>
+            <span class="tag">JUnit 5</span>
+          </div>
+          <p class="project-desc">
+            Full-stack Spring Boot web application built to track raw clothing parts and finished apparel products.
+            Checks minimum and maximum stock limits across parts and products, includes a one-click Buy Now feature
+            with live stock updates, and verifies inventory rules with JUnit 5 tests.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="https://github.com/belkin-balcarcel/sonora-apparel-inventory" target="_blank" rel="noopener">View Source Code</a>
           </div>
         </div>
 
@@ -276,7 +296,7 @@
             arrays, pointers, email validation checks, and degree program filters.
           </p>
           <div class="btn-row">
-            <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">View Source Code</a>
+            <a class="btn btn-outline" href="https://github.com/belkin-balcarcel" target="_blank" rel="noopener">View Source Code</a>
           </div>
         </div>
 
@@ -293,7 +313,7 @@
             and live cloud demos hosted on GitHub Pages.
           </p>
           <div class="btn-row">
-            <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">View Repository</a>
+            <a class="btn btn-outline" href="https://github.com/belkin-balcarcel/personal-website" target="_blank" rel="noopener">View Repository</a>
           </div>
         </div>
 
@@ -304,7 +324,7 @@
       <h2>Contact</h2>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:belkinbal15@hotmail.com">belkinbal15@hotmail.com</a>
-        <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">://github.com</a>
+        <a class="btn btn-outline" href="https://github.com/belkin-balcarcel" target="_blank" rel="noopener">github.com/belkin-balcarcel</a>
       </div>
     </section>
   </main>
@@ -349,24 +369,31 @@
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
-const dy = p.y - p2.y;
-const dist = Math.hypot(dx, dy);
-if (dist < 135) {
-ctx.beginPath();
-ctx.moveTo(p.x, p.y);
-ctx.lineTo(p2.x, p2.y);
-ctx.strokeStyle = rgba(232, 165, 152, ${(1 - dist / 135) * 0.28});
-ctx.lineWidth = 1;
-ctx.stroke();
-}
-}
-}
-requestAnimationFrame(animate);
-}
-window.addEventListener("resize", () => {
-resize();
-initParticles();
-});
-resize();
-initParticles();
-animate();
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(232, 165, 152, ${(1 - dist / 135) * 0.28})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+      initParticles();
+    });
+
+    resize();
+    initParticles();
+    animate();
+  </script>
+</body>
+</html>
